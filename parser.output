@@ -1,0 +1,1536 @@
+Terminals unused in grammar
+
+    HEX
+
+
+State 122 conflicts: 1 shift/reduce
+State 123 conflicts: 1 shift/reduce
+State 124 conflicts: 1 shift/reduce
+
+
+Grammar
+
+    0 $accept: function $end
+
+    1 function: function_header optional_variable body
+
+    2 function_header: FUNCTION IDENTIFIER RETURNS type ';'
+
+    3 type: INTEGER
+    4     | REAL
+    5     | CHARACTER
+
+    6 optional_variable: optional_variable variable
+    7                  | ε
+
+    8 variable: IDENTIFIER ':' type IS statement ';'
+    9         | IDENTIFIER ':' LIST OF type IS list ';'
+
+   10 list: '(' expressions ')'
+
+   11 expressions: expressions ',' expression
+   12            | expression
+
+   13 body: BEGIN_ statement_ END ';'
+
+   14 statement_: statement ';'
+   15           | error ';'
+
+   16 statement: expression
+   17          | WHEN condition ',' expression ':' expression
+   18          | IF condition THEN statement_ elsifs ELSE statement_ ENDIF
+   19          | SWITCH expression IS cases OTHERS ARROW statement ';' ENDSWITCH
+   20          | FOLD direction ADDOP list ENDFOLD
+   21          | FOLD direction MULOP list ENDFOLD
+
+   22 direction: LEFT
+   23          | RIGHT
+
+   24 cases: cases case
+   25      | ε
+
+   26 case: CASE INT_LITERAL ARROW statement ';'
+   27     | CASE REAL_LITERAL ARROW statement ';'
+
+   28 elsifs: elsifs elsif
+   29       | ε
+
+   30 elsif: ELSIF condition THEN INT_LITERAL ';'
+   31      | ELSIF condition THEN HEX_LITERAL ';'
+   32      | ELSIF condition THEN REAL_LITERAL ';'
+   33      | ELSIF condition THEN statement_
+
+   34 condition: condition ANDOP relation
+   35          | relation
+
+   36 relation: '(' condition ')'
+   37         | expression RELOP expression
+
+   38 expression: expression ADDOP term
+   39           | term
+
+   40 term: NEGOP primary
+   41     | term MULOP primary
+   42     | term EXPOP primary
+   43     | term REMOP primary
+   44     | primary
+
+   45 primary: '(' expression ')'
+   46        | INT_LITERAL
+   47        | CHAR_LITERAL
+   48        | REAL_LITERAL
+   49        | HEX_LITERAL
+   50        | IDENTIFIER '(' expression ')'
+   51        | IDENTIFIER
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '(' (40) 10 36 45 50
+    ')' (41) 10 36 45 50
+    ',' (44) 11 17
+    ':' (58) 8 9 17
+    ';' (59) 2 8 9 13 14 15 19 26 27 30 31 32
+    error (256) 15
+    IDENTIFIER <iden> (258) 2 8 9 50 51
+    INT_LITERAL <type> (259) 26 30 46
+    CHAR_LITERAL <type> (260) 47
+    REAL_LITERAL <type> (261) 27 32 48
+    HEX_LITERAL <type> (262) 31 49
+    ADDOP (263) 20 38
+    MULOP (264) 21 41
+    RELOP (265) 37
+    ANDOP (266) 34
+    ARROW (267) 19 26 27
+    EXPOP (268) 42
+    NEGOP (269) 40
+    REMOP (270) 43
+    BEGIN_ (271) 13
+    CASE (272) 26 27
+    CHARACTER (273) 5
+    ELSE (274) 18
+    END (275) 13
+    ENDSWITCH (276) 19
+    FUNCTION (277) 2
+    INTEGER (278) 3
+    IS (279) 8 9 19
+    LIST (280) 9
+    OF (281) 9
+    OTHERS (282) 19
+    RETURNS (283) 2
+    SWITCH (284) 19
+    WHEN (285) 17
+    REAL (286) 4
+    HEX (287)
+    IF (288) 18
+    THEN (289) 18 30 31 32 33
+    ELSIF (290) 30 31 32 33
+    ENDIF (291) 18
+    FOLD (292) 20 21
+    ENDFOLD (293) 20 21
+    RIGHT (294) 23
+    LEFT (295) 22
+
+
+Nonterminals, with rules where they appear
+
+    $accept (46)
+        on left: 0
+    function (47)
+        on left: 1
+        on right: 0
+    function_header (48)
+        on left: 2
+        on right: 1
+    type <type> (49)
+        on left: 3 4 5
+        on right: 2 8 9
+    optional_variable (50)
+        on left: 6 7
+        on right: 1 6
+    variable (51)
+        on left: 8 9
+        on right: 6
+    list <type> (52)
+        on left: 10
+        on right: 9 20 21
+    expressions <type> (53)
+        on left: 11 12
+        on right: 10 11
+    body <type> (54)
+        on left: 13
+        on right: 1
+    statement_ <type> (55)
+        on left: 14 15
+        on right: 13 18 33
+    statement <type> (56)
+        on left: 16 17 18 19 20 21
+        on right: 8 14 19 26 27
+    direction (57)
+        on left: 22 23
+        on right: 20 21
+    cases <type> (58)
+        on left: 24 25
+        on right: 19 24
+    case <type> (59)
+        on left: 26 27
+        on right: 24
+    elsifs (60)
+        on left: 28 29
+        on right: 18 28
+    elsif (61)
+        on left: 30 31 32 33
+        on right: 28
+    condition (62)
+        on left: 34 35
+        on right: 17 18 30 31 32 33 34 36
+    relation (63)
+        on left: 36 37
+        on right: 34 35
+    expression <type> (64)
+        on left: 38 39
+        on right: 11 12 16 17 19 37 38 45 50
+    term <type> (65)
+        on left: 40 41 42 43 44
+        on right: 38 39 41 42 43
+    primary <type> (66)
+        on left: 45 46 47 48 49 50 51
+        on right: 40 41 42 43 44
+
+
+State 0
+
+    0 $accept: • function $end
+
+    FUNCTION  shift, and go to state 1
+
+    function         go to state 2
+    function_header  go to state 3
+
+
+State 1
+
+    2 function_header: FUNCTION • IDENTIFIER RETURNS type ';'
+
+    IDENTIFIER  shift, and go to state 4
+
+
+State 2
+
+    0 $accept: function • $end
+
+    $end  shift, and go to state 5
+
+
+State 3
+
+    1 function: function_header • optional_variable body
+
+    $default  reduce using rule 7 (optional_variable)
+
+    optional_variable  go to state 6
+
+
+State 4
+
+    2 function_header: FUNCTION IDENTIFIER • RETURNS type ';'
+
+    RETURNS  shift, and go to state 7
+
+
+State 5
+
+    0 $accept: function $end •
+
+    $default  accept
+
+
+State 6
+
+    1 function: function_header optional_variable • body
+    6 optional_variable: optional_variable • variable
+
+    IDENTIFIER  shift, and go to state 8
+    BEGIN_      shift, and go to state 9
+
+    variable  go to state 10
+    body      go to state 11
+
+
+State 7
+
+    2 function_header: FUNCTION IDENTIFIER RETURNS • type ';'
+
+    CHARACTER  shift, and go to state 12
+    INTEGER    shift, and go to state 13
+    REAL       shift, and go to state 14
+
+    type  go to state 15
+
+
+State 8
+
+    8 variable: IDENTIFIER • ':' type IS statement ';'
+    9         | IDENTIFIER • ':' LIST OF type IS list ';'
+
+    ':'  shift, and go to state 16
+
+
+State 9
+
+   13 body: BEGIN_ • statement_ END ';'
+
+    error         shift, and go to state 17
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    SWITCH        shift, and go to state 24
+    WHEN          shift, and go to state 25
+    IF            shift, and go to state 26
+    FOLD          shift, and go to state 27
+    '('           shift, and go to state 28
+
+    statement_  go to state 29
+    statement   go to state 30
+    expression  go to state 31
+    term        go to state 32
+    primary     go to state 33
+
+
+State 10
+
+    6 optional_variable: optional_variable variable •
+
+    $default  reduce using rule 6 (optional_variable)
+
+
+State 11
+
+    1 function: function_header optional_variable body •
+
+    $default  reduce using rule 1 (function)
+
+
+State 12
+
+    5 type: CHARACTER •
+
+    $default  reduce using rule 5 (type)
+
+
+State 13
+
+    3 type: INTEGER •
+
+    $default  reduce using rule 3 (type)
+
+
+State 14
+
+    4 type: REAL •
+
+    $default  reduce using rule 4 (type)
+
+
+State 15
+
+    2 function_header: FUNCTION IDENTIFIER RETURNS type • ';'
+
+    ';'  shift, and go to state 34
+
+
+State 16
+
+    8 variable: IDENTIFIER ':' • type IS statement ';'
+    9         | IDENTIFIER ':' • LIST OF type IS list ';'
+
+    CHARACTER  shift, and go to state 12
+    INTEGER    shift, and go to state 13
+    LIST       shift, and go to state 35
+    REAL       shift, and go to state 14
+
+    type  go to state 36
+
+
+State 17
+
+   15 statement_: error • ';'
+
+    ';'  shift, and go to state 37
+
+
+State 18
+
+   50 primary: IDENTIFIER • '(' expression ')'
+   51        | IDENTIFIER •
+
+    '('  shift, and go to state 38
+
+    $default  reduce using rule 51 (primary)
+
+
+State 19
+
+   46 primary: INT_LITERAL •
+
+    $default  reduce using rule 46 (primary)
+
+
+State 20
+
+   47 primary: CHAR_LITERAL •
+
+    $default  reduce using rule 47 (primary)
+
+
+State 21
+
+   48 primary: REAL_LITERAL •
+
+    $default  reduce using rule 48 (primary)
+
+
+State 22
+
+   49 primary: HEX_LITERAL •
+
+    $default  reduce using rule 49 (primary)
+
+
+State 23
+
+   40 term: NEGOP • primary
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    '('           shift, and go to state 28
+
+    primary  go to state 39
+
+
+State 24
+
+   19 statement: SWITCH • expression IS cases OTHERS ARROW statement ';' ENDSWITCH
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    expression  go to state 40
+    term        go to state 32
+    primary     go to state 33
+
+
+State 25
+
+   17 statement: WHEN • condition ',' expression ':' expression
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 41
+
+    condition   go to state 42
+    relation    go to state 43
+    expression  go to state 44
+    term        go to state 32
+    primary     go to state 33
+
+
+State 26
+
+   18 statement: IF • condition THEN statement_ elsifs ELSE statement_ ENDIF
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 41
+
+    condition   go to state 45
+    relation    go to state 43
+    expression  go to state 44
+    term        go to state 32
+    primary     go to state 33
+
+
+State 27
+
+   20 statement: FOLD • direction ADDOP list ENDFOLD
+   21          | FOLD • direction MULOP list ENDFOLD
+
+    RIGHT  shift, and go to state 46
+    LEFT   shift, and go to state 47
+
+    direction  go to state 48
+
+
+State 28
+
+   45 primary: '(' • expression ')'
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    expression  go to state 49
+    term        go to state 32
+    primary     go to state 33
+
+
+State 29
+
+   13 body: BEGIN_ statement_ • END ';'
+
+    END  shift, and go to state 50
+
+
+State 30
+
+   14 statement_: statement • ';'
+
+    ';'  shift, and go to state 51
+
+
+State 31
+
+   16 statement: expression •
+   38 expression: expression • ADDOP term
+
+    ADDOP  shift, and go to state 52
+
+    $default  reduce using rule 16 (statement)
+
+
+State 32
+
+   39 expression: term •
+   41 term: term • MULOP primary
+   42     | term • EXPOP primary
+   43     | term • REMOP primary
+
+    MULOP  shift, and go to state 53
+    EXPOP  shift, and go to state 54
+    REMOP  shift, and go to state 55
+
+    $default  reduce using rule 39 (expression)
+
+
+State 33
+
+   44 term: primary •
+
+    $default  reduce using rule 44 (term)
+
+
+State 34
+
+    2 function_header: FUNCTION IDENTIFIER RETURNS type ';' •
+
+    $default  reduce using rule 2 (function_header)
+
+
+State 35
+
+    9 variable: IDENTIFIER ':' LIST • OF type IS list ';'
+
+    OF  shift, and go to state 56
+
+
+State 36
+
+    8 variable: IDENTIFIER ':' type • IS statement ';'
+
+    IS  shift, and go to state 57
+
+
+State 37
+
+   15 statement_: error ';' •
+
+    $default  reduce using rule 15 (statement_)
+
+
+State 38
+
+   50 primary: IDENTIFIER '(' • expression ')'
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    expression  go to state 58
+    term        go to state 32
+    primary     go to state 33
+
+
+State 39
+
+   40 term: NEGOP primary •
+
+    $default  reduce using rule 40 (term)
+
+
+State 40
+
+   19 statement: SWITCH expression • IS cases OTHERS ARROW statement ';' ENDSWITCH
+   38 expression: expression • ADDOP term
+
+    ADDOP  shift, and go to state 52
+    IS     shift, and go to state 59
+
+
+State 41
+
+   36 relation: '(' • condition ')'
+   45 primary: '(' • expression ')'
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 41
+
+    condition   go to state 60
+    relation    go to state 43
+    expression  go to state 61
+    term        go to state 32
+    primary     go to state 33
+
+
+State 42
+
+   17 statement: WHEN condition • ',' expression ':' expression
+   34 condition: condition • ANDOP relation
+
+    ANDOP  shift, and go to state 62
+    ','    shift, and go to state 63
+
+
+State 43
+
+   35 condition: relation •
+
+    $default  reduce using rule 35 (condition)
+
+
+State 44
+
+   37 relation: expression • RELOP expression
+   38 expression: expression • ADDOP term
+
+    ADDOP  shift, and go to state 52
+    RELOP  shift, and go to state 64
+
+
+State 45
+
+   18 statement: IF condition • THEN statement_ elsifs ELSE statement_ ENDIF
+   34 condition: condition • ANDOP relation
+
+    ANDOP  shift, and go to state 62
+    THEN   shift, and go to state 65
+
+
+State 46
+
+   23 direction: RIGHT •
+
+    $default  reduce using rule 23 (direction)
+
+
+State 47
+
+   22 direction: LEFT •
+
+    $default  reduce using rule 22 (direction)
+
+
+State 48
+
+   20 statement: FOLD direction • ADDOP list ENDFOLD
+   21          | FOLD direction • MULOP list ENDFOLD
+
+    ADDOP  shift, and go to state 66
+    MULOP  shift, and go to state 67
+
+
+State 49
+
+   38 expression: expression • ADDOP term
+   45 primary: '(' expression • ')'
+
+    ADDOP  shift, and go to state 52
+    ')'    shift, and go to state 68
+
+
+State 50
+
+   13 body: BEGIN_ statement_ END • ';'
+
+    ';'  shift, and go to state 69
+
+
+State 51
+
+   14 statement_: statement ';' •
+
+    $default  reduce using rule 14 (statement_)
+
+
+State 52
+
+   38 expression: expression ADDOP • term
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    term     go to state 70
+    primary  go to state 33
+
+
+State 53
+
+   41 term: term MULOP • primary
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    '('           shift, and go to state 28
+
+    primary  go to state 71
+
+
+State 54
+
+   42 term: term EXPOP • primary
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    '('           shift, and go to state 28
+
+    primary  go to state 72
+
+
+State 55
+
+   43 term: term REMOP • primary
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    '('           shift, and go to state 28
+
+    primary  go to state 73
+
+
+State 56
+
+    9 variable: IDENTIFIER ':' LIST OF • type IS list ';'
+
+    CHARACTER  shift, and go to state 12
+    INTEGER    shift, and go to state 13
+    REAL       shift, and go to state 14
+
+    type  go to state 74
+
+
+State 57
+
+    8 variable: IDENTIFIER ':' type IS • statement ';'
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    SWITCH        shift, and go to state 24
+    WHEN          shift, and go to state 25
+    IF            shift, and go to state 26
+    FOLD          shift, and go to state 27
+    '('           shift, and go to state 28
+
+    statement   go to state 75
+    expression  go to state 31
+    term        go to state 32
+    primary     go to state 33
+
+
+State 58
+
+   38 expression: expression • ADDOP term
+   50 primary: IDENTIFIER '(' expression • ')'
+
+    ADDOP  shift, and go to state 52
+    ')'    shift, and go to state 76
+
+
+State 59
+
+   19 statement: SWITCH expression IS • cases OTHERS ARROW statement ';' ENDSWITCH
+
+    $default  reduce using rule 25 (cases)
+
+    cases  go to state 77
+
+
+State 60
+
+   34 condition: condition • ANDOP relation
+   36 relation: '(' condition • ')'
+
+    ANDOP  shift, and go to state 62
+    ')'    shift, and go to state 78
+
+
+State 61
+
+   37 relation: expression • RELOP expression
+   38 expression: expression • ADDOP term
+   45 primary: '(' expression • ')'
+
+    ADDOP  shift, and go to state 52
+    RELOP  shift, and go to state 64
+    ')'    shift, and go to state 68
+
+
+State 62
+
+   34 condition: condition ANDOP • relation
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 41
+
+    relation    go to state 79
+    expression  go to state 44
+    term        go to state 32
+    primary     go to state 33
+
+
+State 63
+
+   17 statement: WHEN condition ',' • expression ':' expression
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    expression  go to state 80
+    term        go to state 32
+    primary     go to state 33
+
+
+State 64
+
+   37 relation: expression RELOP • expression
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    expression  go to state 81
+    term        go to state 32
+    primary     go to state 33
+
+
+State 65
+
+   18 statement: IF condition THEN • statement_ elsifs ELSE statement_ ENDIF
+
+    error         shift, and go to state 17
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    SWITCH        shift, and go to state 24
+    WHEN          shift, and go to state 25
+    IF            shift, and go to state 26
+    FOLD          shift, and go to state 27
+    '('           shift, and go to state 28
+
+    statement_  go to state 82
+    statement   go to state 30
+    expression  go to state 31
+    term        go to state 32
+    primary     go to state 33
+
+
+State 66
+
+   20 statement: FOLD direction ADDOP • list ENDFOLD
+
+    '('  shift, and go to state 83
+
+    list  go to state 84
+
+
+State 67
+
+   21 statement: FOLD direction MULOP • list ENDFOLD
+
+    '('  shift, and go to state 83
+
+    list  go to state 85
+
+
+State 68
+
+   45 primary: '(' expression ')' •
+
+    $default  reduce using rule 45 (primary)
+
+
+State 69
+
+   13 body: BEGIN_ statement_ END ';' •
+
+    $default  reduce using rule 13 (body)
+
+
+State 70
+
+   38 expression: expression ADDOP term •
+   41 term: term • MULOP primary
+   42     | term • EXPOP primary
+   43     | term • REMOP primary
+
+    MULOP  shift, and go to state 53
+    EXPOP  shift, and go to state 54
+    REMOP  shift, and go to state 55
+
+    $default  reduce using rule 38 (expression)
+
+
+State 71
+
+   41 term: term MULOP primary •
+
+    $default  reduce using rule 41 (term)
+
+
+State 72
+
+   42 term: term EXPOP primary •
+
+    $default  reduce using rule 42 (term)
+
+
+State 73
+
+   43 term: term REMOP primary •
+
+    $default  reduce using rule 43 (term)
+
+
+State 74
+
+    9 variable: IDENTIFIER ':' LIST OF type • IS list ';'
+
+    IS  shift, and go to state 86
+
+
+State 75
+
+    8 variable: IDENTIFIER ':' type IS statement • ';'
+
+    ';'  shift, and go to state 87
+
+
+State 76
+
+   50 primary: IDENTIFIER '(' expression ')' •
+
+    $default  reduce using rule 50 (primary)
+
+
+State 77
+
+   19 statement: SWITCH expression IS cases • OTHERS ARROW statement ';' ENDSWITCH
+   24 cases: cases • case
+
+    CASE    shift, and go to state 88
+    OTHERS  shift, and go to state 89
+
+    case  go to state 90
+
+
+State 78
+
+   36 relation: '(' condition ')' •
+
+    $default  reduce using rule 36 (relation)
+
+
+State 79
+
+   34 condition: condition ANDOP relation •
+
+    $default  reduce using rule 34 (condition)
+
+
+State 80
+
+   17 statement: WHEN condition ',' expression • ':' expression
+   38 expression: expression • ADDOP term
+
+    ADDOP  shift, and go to state 52
+    ':'    shift, and go to state 91
+
+
+State 81
+
+   37 relation: expression RELOP expression •
+   38 expression: expression • ADDOP term
+
+    ADDOP  shift, and go to state 52
+
+    $default  reduce using rule 37 (relation)
+
+
+State 82
+
+   18 statement: IF condition THEN statement_ • elsifs ELSE statement_ ENDIF
+
+    $default  reduce using rule 29 (elsifs)
+
+    elsifs  go to state 92
+
+
+State 83
+
+   10 list: '(' • expressions ')'
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    expressions  go to state 93
+    expression   go to state 94
+    term         go to state 32
+    primary      go to state 33
+
+
+State 84
+
+   20 statement: FOLD direction ADDOP list • ENDFOLD
+
+    ENDFOLD  shift, and go to state 95
+
+
+State 85
+
+   21 statement: FOLD direction MULOP list • ENDFOLD
+
+    ENDFOLD  shift, and go to state 96
+
+
+State 86
+
+    9 variable: IDENTIFIER ':' LIST OF type IS • list ';'
+
+    '('  shift, and go to state 83
+
+    list  go to state 97
+
+
+State 87
+
+    8 variable: IDENTIFIER ':' type IS statement ';' •
+
+    $default  reduce using rule 8 (variable)
+
+
+State 88
+
+   26 case: CASE • INT_LITERAL ARROW statement ';'
+   27     | CASE • REAL_LITERAL ARROW statement ';'
+
+    INT_LITERAL   shift, and go to state 98
+    REAL_LITERAL  shift, and go to state 99
+
+
+State 89
+
+   19 statement: SWITCH expression IS cases OTHERS • ARROW statement ';' ENDSWITCH
+
+    ARROW  shift, and go to state 100
+
+
+State 90
+
+   24 cases: cases case •
+
+    $default  reduce using rule 24 (cases)
+
+
+State 91
+
+   17 statement: WHEN condition ',' expression ':' • expression
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    expression  go to state 101
+    term        go to state 32
+    primary     go to state 33
+
+
+State 92
+
+   18 statement: IF condition THEN statement_ elsifs • ELSE statement_ ENDIF
+   28 elsifs: elsifs • elsif
+
+    ELSE   shift, and go to state 102
+    ELSIF  shift, and go to state 103
+
+    elsif  go to state 104
+
+
+State 93
+
+   10 list: '(' expressions • ')'
+   11 expressions: expressions • ',' expression
+
+    ')'  shift, and go to state 105
+    ','  shift, and go to state 106
+
+
+State 94
+
+   12 expressions: expression •
+   38 expression: expression • ADDOP term
+
+    ADDOP  shift, and go to state 52
+
+    $default  reduce using rule 12 (expressions)
+
+
+State 95
+
+   20 statement: FOLD direction ADDOP list ENDFOLD •
+
+    $default  reduce using rule 20 (statement)
+
+
+State 96
+
+   21 statement: FOLD direction MULOP list ENDFOLD •
+
+    $default  reduce using rule 21 (statement)
+
+
+State 97
+
+    9 variable: IDENTIFIER ':' LIST OF type IS list • ';'
+
+    ';'  shift, and go to state 107
+
+
+State 98
+
+   26 case: CASE INT_LITERAL • ARROW statement ';'
+
+    ARROW  shift, and go to state 108
+
+
+State 99
+
+   27 case: CASE REAL_LITERAL • ARROW statement ';'
+
+    ARROW  shift, and go to state 109
+
+
+State 100
+
+   19 statement: SWITCH expression IS cases OTHERS ARROW • statement ';' ENDSWITCH
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    SWITCH        shift, and go to state 24
+    WHEN          shift, and go to state 25
+    IF            shift, and go to state 26
+    FOLD          shift, and go to state 27
+    '('           shift, and go to state 28
+
+    statement   go to state 110
+    expression  go to state 31
+    term        go to state 32
+    primary     go to state 33
+
+
+State 101
+
+   17 statement: WHEN condition ',' expression ':' expression •
+   38 expression: expression • ADDOP term
+
+    ADDOP  shift, and go to state 52
+
+    $default  reduce using rule 17 (statement)
+
+
+State 102
+
+   18 statement: IF condition THEN statement_ elsifs ELSE • statement_ ENDIF
+
+    error         shift, and go to state 17
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    SWITCH        shift, and go to state 24
+    WHEN          shift, and go to state 25
+    IF            shift, and go to state 26
+    FOLD          shift, and go to state 27
+    '('           shift, and go to state 28
+
+    statement_  go to state 111
+    statement   go to state 30
+    expression  go to state 31
+    term        go to state 32
+    primary     go to state 33
+
+
+State 103
+
+   30 elsif: ELSIF • condition THEN INT_LITERAL ';'
+   31      | ELSIF • condition THEN HEX_LITERAL ';'
+   32      | ELSIF • condition THEN REAL_LITERAL ';'
+   33      | ELSIF • condition THEN statement_
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 41
+
+    condition   go to state 112
+    relation    go to state 43
+    expression  go to state 44
+    term        go to state 32
+    primary     go to state 33
+
+
+State 104
+
+   28 elsifs: elsifs elsif •
+
+    $default  reduce using rule 28 (elsifs)
+
+
+State 105
+
+   10 list: '(' expressions ')' •
+
+    $default  reduce using rule 10 (list)
+
+
+State 106
+
+   11 expressions: expressions ',' • expression
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    '('           shift, and go to state 28
+
+    expression  go to state 113
+    term        go to state 32
+    primary     go to state 33
+
+
+State 107
+
+    9 variable: IDENTIFIER ':' LIST OF type IS list ';' •
+
+    $default  reduce using rule 9 (variable)
+
+
+State 108
+
+   26 case: CASE INT_LITERAL ARROW • statement ';'
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    SWITCH        shift, and go to state 24
+    WHEN          shift, and go to state 25
+    IF            shift, and go to state 26
+    FOLD          shift, and go to state 27
+    '('           shift, and go to state 28
+
+    statement   go to state 114
+    expression  go to state 31
+    term        go to state 32
+    primary     go to state 33
+
+
+State 109
+
+   27 case: CASE REAL_LITERAL ARROW • statement ';'
+
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 19
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 21
+    HEX_LITERAL   shift, and go to state 22
+    NEGOP         shift, and go to state 23
+    SWITCH        shift, and go to state 24
+    WHEN          shift, and go to state 25
+    IF            shift, and go to state 26
+    FOLD          shift, and go to state 27
+    '('           shift, and go to state 28
+
+    statement   go to state 115
+    expression  go to state 31
+    term        go to state 32
+    primary     go to state 33
+
+
+State 110
+
+   19 statement: SWITCH expression IS cases OTHERS ARROW statement • ';' ENDSWITCH
+
+    ';'  shift, and go to state 116
+
+
+State 111
+
+   18 statement: IF condition THEN statement_ elsifs ELSE statement_ • ENDIF
+
+    ENDIF  shift, and go to state 117
+
+
+State 112
+
+   30 elsif: ELSIF condition • THEN INT_LITERAL ';'
+   31      | ELSIF condition • THEN HEX_LITERAL ';'
+   32      | ELSIF condition • THEN REAL_LITERAL ';'
+   33      | ELSIF condition • THEN statement_
+   34 condition: condition • ANDOP relation
+
+    ANDOP  shift, and go to state 62
+    THEN   shift, and go to state 118
+
+
+State 113
+
+   11 expressions: expressions ',' expression •
+   38 expression: expression • ADDOP term
+
+    ADDOP  shift, and go to state 52
+
+    $default  reduce using rule 11 (expressions)
+
+
+State 114
+
+   26 case: CASE INT_LITERAL ARROW statement • ';'
+
+    ';'  shift, and go to state 119
+
+
+State 115
+
+   27 case: CASE REAL_LITERAL ARROW statement • ';'
+
+    ';'  shift, and go to state 120
+
+
+State 116
+
+   19 statement: SWITCH expression IS cases OTHERS ARROW statement ';' • ENDSWITCH
+
+    ENDSWITCH  shift, and go to state 121
+
+
+State 117
+
+   18 statement: IF condition THEN statement_ elsifs ELSE statement_ ENDIF •
+
+    $default  reduce using rule 18 (statement)
+
+
+State 118
+
+   30 elsif: ELSIF condition THEN • INT_LITERAL ';'
+   31      | ELSIF condition THEN • HEX_LITERAL ';'
+   32      | ELSIF condition THEN • REAL_LITERAL ';'
+   33      | ELSIF condition THEN • statement_
+
+    error         shift, and go to state 17
+    IDENTIFIER    shift, and go to state 18
+    INT_LITERAL   shift, and go to state 122
+    CHAR_LITERAL  shift, and go to state 20
+    REAL_LITERAL  shift, and go to state 123
+    HEX_LITERAL   shift, and go to state 124
+    NEGOP         shift, and go to state 23
+    SWITCH        shift, and go to state 24
+    WHEN          shift, and go to state 25
+    IF            shift, and go to state 26
+    FOLD          shift, and go to state 27
+    '('           shift, and go to state 28
+
+    statement_  go to state 125
+    statement   go to state 30
+    expression  go to state 31
+    term        go to state 32
+    primary     go to state 33
+
+
+State 119
+
+   26 case: CASE INT_LITERAL ARROW statement ';' •
+
+    $default  reduce using rule 26 (case)
+
+
+State 120
+
+   27 case: CASE REAL_LITERAL ARROW statement ';' •
+
+    $default  reduce using rule 27 (case)
+
+
+State 121
+
+   19 statement: SWITCH expression IS cases OTHERS ARROW statement ';' ENDSWITCH •
+
+    $default  reduce using rule 19 (statement)
+
+
+State 122
+
+   30 elsif: ELSIF condition THEN INT_LITERAL • ';'
+   46 primary: INT_LITERAL •
+
+    ';'  shift, and go to state 126
+
+    ';'       [reduce using rule 46 (primary)]
+    $default  reduce using rule 46 (primary)
+
+
+State 123
+
+   32 elsif: ELSIF condition THEN REAL_LITERAL • ';'
+   48 primary: REAL_LITERAL •
+
+    ';'  shift, and go to state 127
+
+    ';'       [reduce using rule 48 (primary)]
+    $default  reduce using rule 48 (primary)
+
+
+State 124
+
+   31 elsif: ELSIF condition THEN HEX_LITERAL • ';'
+   49 primary: HEX_LITERAL •
+
+    ';'  shift, and go to state 128
+
+    ';'       [reduce using rule 49 (primary)]
+    $default  reduce using rule 49 (primary)
+
+
+State 125
+
+   33 elsif: ELSIF condition THEN statement_ •
+
+    $default  reduce using rule 33 (elsif)
+
+
+State 126
+
+   30 elsif: ELSIF condition THEN INT_LITERAL ';' •
+
+    $default  reduce using rule 30 (elsif)
+
+
+State 127
+
+   32 elsif: ELSIF condition THEN REAL_LITERAL ';' •
+
+    $default  reduce using rule 32 (elsif)
+
+
+State 128
+
+   31 elsif: ELSIF condition THEN HEX_LITERAL ';' •
+
+    $default  reduce using rule 31 (elsif)
